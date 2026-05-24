@@ -6,6 +6,7 @@ import EventsPage from "./pages/EventsPage";
 import EventDetailPage from "./pages/EventDetailPage";
 import NewEventPage from "./pages/NewEventPage";
 import EditEventPage from "./pages/EditEventPage";
+import EventRootLayout from "./pages/EventRootLayout";
 // import ErrorPage from "./pages/ErrorPage";
 
 export const router = createBrowserRouter([
@@ -15,10 +16,16 @@ export const router = createBrowserRouter([
 		// errorElement: <ErrorPage />,
 		children: [
 			{ index: true, element: <HomePage /> },
-			{ path: "events", element: <EventsPage /> },
-			{ path: "events/:id", element: <EventDetailPage /> },
-			{ path: "events/new", element: <NewEventPage /> },
-			{ path: "events/:id/edit", element: <EditEventPage /> },
+			{
+				path: "events",
+				element: <EventRootLayout />,
+				children: [
+					{ index: true, element: <EventsPage /> },
+					{ path: ":id", element: <EventDetailPage /> },
+					{ path: "new", element: <NewEventPage /> },
+					{ path: ":id/edit", element: <EditEventPage /> },
+				],
+			},
 		],
 	},
 ]);
